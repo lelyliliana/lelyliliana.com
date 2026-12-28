@@ -42,6 +42,8 @@
   <meta name="author" content="Leli Liliana Díaz Izquierdo">
   <meta property="article:published_time" content="2026-12-28">
   <style>
+    .reading-page .bottle-video { width: min(100%, 360px); margin: 1.5rem auto; text-align: center; }
+    .bottle-video iframe { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border: 0; border-radius: 10px; background: #0b1723; }
     .video-note { margin-top: 2.5rem; padding: 1.25rem 1.5rem; border-left: 4px solid var(--color-accent); background: var(--color-light); border-radius: 0 8px 8px 0; font-size: 1rem; }
     .video-note p { margin: 0; }
   </style>
@@ -111,7 +113,12 @@
         <p>Resulta que Opta es un micro-PLC que Arduino desarrolló en colaboración con Finder. Se puede programar desde el entorno de Arduino y también en lenguajes de automatización industrial como el diagrama de escalera, conocido como <em lang="en">Ladder</em>.</p>
         <p>Algo parecido ocurre cuando alguien ve un ESP32 en una protoboard y se imagina que así, con los mismos cablecitos, tendría que ir instalado en una fábrica. Una cosa es la tarjeta que utilizamos para experimentar y otra el equipo que una empresa diseña alrededor de ese microcontrolador. Por ejemplo, <a href="https://www.espressif.com/en/news/ESP32_VAS" hreflang="en">VocalZoom incorporó el ESP32 en sensores industriales</a> capaces de detectar anomalías en las vibraciones de una máquina.</p>
         <p>Y todavía nos faltan los que llegan a la discusión a preguntar por la Raspberry Pi y la NVIDIA Jetson.</p>
-        <p>Volvamos a la banda transportadora. Supongamos que ahora lleva botellas y necesitamos identificar cuáles salen sin tapa. Un PLC podría controlar el avance de la banda, una Jetson podría procesar las imágenes de una cámara y una Raspberry Pi podría mostrar los resultados de la inspección.</p>
+        <p id="botellas">Volvamos a la banda transportadora. En este microvideo de Mesa STEAM les muestro una línea de envasado. Fíjense en lo que pasa cuando una botella sin tapa pasa bajo la cámara.</p>
+        <figure class="bottle-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/aCBFiO4P2Xw" title="Mesa STEAM · Arduino, ESP32 y PLC en el ejemplo de las botellas sin tapa" width="360" height="640" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+          <figcaption><a href="https://youtube.com/shorts/aCBFiO4P2Xw" target="_blank" rel="noopener noreferrer">Ver el microvideo en YouTube</a></figcaption>
+        </figure>
+        <p>¿Vieron el recuadro rojo que señala la botella sin tapa? En este ejemplo, un PLC podría controlar el avance de la banda, una NVIDIA Jetson podría analizar las imágenes para detectar la falta de la tapa y una Raspberry Pi podría registrar y mostrar los resultados de la inspección.</p>
         <p>En ese momento me gustaría que algún estudiante levantara la mano y preguntara si, para saber si la botella tiene tapa, nos bastaría con un sensor.</p>
         <p>¡Esa sí es una discusión que me gustaría tener en clase!</p>
         <h2>La pelea que llevaría al salón</h2>
@@ -121,7 +128,7 @@
         <p>Me daría mucha curiosidad saber si, después de ese ejercicio, seguiríamos discutiendo únicamente por el precio de la tarjeta. Y también si el grupo que recibió el PLC tendría tan garantizada la victoria como algunos suponen.</p>
         <p>Porque a las dos de la mañana, en esa fábrica que imaginamos al comienzo, <strong>el estudiante que hoy está leyendo el programa de su compañero podría ser quien tenga que contestar el teléfono.</strong></p>
         <aside class="video-note" aria-label="Microvideos de Mesa STEAM">
-          <p><strong>Antes de que te vayas…</strong> Recuerda que sigo publicando microvideos de <a href="robotica-educativa-en-un-minuto.html">Mesa STEAM</a> en <a href="https://www.tiktok.com/@lelyliliana">TikTok</a>, <a href="https://www.youtube.com/@lelyliliana">YouTube</a> y <a href="https://www.linkedin.com/in/lelyliliana">LinkedIn</a>. Si te animas, cuéntame en los comentarios con qué resolverías lo de las botellas y por qué.</p>
+          <p><strong>Antes de que te vayas…</strong> Recuerda que sigo publicando microvideos de <a href="robotica-educativa-en-un-minuto.html">Mesa STEAM</a> en <a href="https://www.tiktok.com/@lelyliliana">TikTok</a>, <a href="https://www.youtube.com/@lelyliliana">YouTube</a> y <a href="https://www.linkedin.com/in/lelyliliana">LinkedIn</a>. Si te animas, cuéntame en los comentarios del <a href="https://youtube.com/shorts/aCBFiO4P2Xw" target="_blank" rel="noopener noreferrer">video de las botellas</a> cómo detectarías la que va sin tapa y por qué elegirías esa solución.</p>
         </aside>
       </div>
     </article>
