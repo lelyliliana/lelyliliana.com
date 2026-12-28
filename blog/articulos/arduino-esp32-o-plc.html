@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ951VQD7P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    if (location.hostname === 'lelyliliana.com' || location.hostname === 'www.lelyliliana.com') {
+      // Omit query strings and fragments; never include form values or user identifiers.
+      gtag('config', 'G-NJ951VQD7P', {
+        page_location: location.origin + location.pathname,
+        page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        send_page_view: true
+      });
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="En la pelea por decidir qué tarjeta sirve en la vida real, se nos olvida preguntar quién va a contestar el teléfono si la máquina falla a las dos de la mañana.">
+  <meta name="color-scheme" content="light dark">
+  <title>¿Para qué enseñar Arduino y ESP32 si en la industria se usan PLC? · Leli Liliana Díaz Izquierdo</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script src="../../assets/js/main.js" defer></script>
+  <link rel="canonical" href="https://lelyliliana.com/blog/articulos/arduino-esp32-o-plc.html">
+  <meta property="og:title" content="¿Para qué enseñar Arduino y ESP32 si en la industria se usan PLC? · Leli Liliana Díaz Izquierdo">
+  <meta property="og:description" content="En la pelea por decidir qué tarjeta sirve en la vida real, se nos olvida preguntar quién va a contestar el teléfono si la máquina falla a las dos de la mañana.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lelyliliana.com/blog/articulos/arduino-esp32-o-plc.html">
+  <meta property="og:site_name" content="Leli Liliana Díaz Izquierdo">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://lelyliliana.com/assets/img/perfil.jpg">
+  <meta property="og:image:alt" content="Leli Liliana Díaz Izquierdo, ingeniera de sistemas y docente investigadora">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="¿Para qué enseñar Arduino y ESP32 si en la industria se usan PLC? · Leli Liliana Díaz Izquierdo">
+  <meta name="twitter:description" content="En la pelea por decidir qué tarjeta sirve en la vida real, se nos olvida preguntar quién va a contestar el teléfono si la máquina falla a las dos de la mañana.">
+  <meta name="twitter:image" content="https://lelyliliana.com/assets/img/perfil.jpg">
+  <meta name="twitter:image:alt" content="Leli Liliana Díaz Izquierdo, ingeniera de sistemas y docente investigadora">
+  <meta name="author" content="Leli Liliana Díaz Izquierdo">
+  <meta property="article:published_time" content="2026-12-28">
+  <style>
+    .video-note { margin-top: 2.5rem; padding: 1.25rem 1.5rem; border-left: 4px solid var(--color-accent); background: var(--color-light); border-radius: 0 8px 8px 0; font-size: 1rem; }
+    .video-note p { margin: 0; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6v15M3 3c4 0 6 1 9 3 3-2 5-3 9-3v15c-4 0-6 1-9 3-3-2-5-3-9-3Z"/></symbol>
+      <symbol id="icon-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="m10 8-4 8m8-8 4 8M8 19h8"/></symbol>
+      <symbol id="icon-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4M9 9h6v6H9Z"/></symbol>
+      <symbol id="icon-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m1-17a3 3 0 0 1 0 6m2 4a6 6 0 0 1 3 5v2"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+      <symbol id="icon-github" viewBox="0 0 24 24"><path d="M9 21v-4c-4 1-6-1-6-5a6 6 0 0 1 2-5V3l4 2a14 14 0 0 1 6 0l4-2v4a6 6 0 0 1 2 5c0 4-2 6-6 5v4M3 16c0 3 2 4 6 3"/></symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m4 0v-7m0 3c0-4 6-4 6 0v4M7 7h.01"/></symbol>
+      <symbol id="icon-orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 10v7m0-10h.01M11 7h2a5 5 0 0 1 0 10h-2Z"/></symbol>
+      <symbol id="icon-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></symbol>
+      <symbol id="icon-tiktok" viewBox="0 0 24 24"><path d="M14 3v12a5 5 0 1 1-4-4.9V14a2 2 0 1 0 1 1V3h3c.5 3 2 4.5 5 5v3a8 8 0 0 1-5-2"/></symbol>
+    </defs>
+  </svg>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html#inicio"><strong>Leli Liliana Díaz Izquierdo</strong><span>Ingeniera de Sistemas</span></a>
+      <nav id="navegacion" class="navigation" aria-label="Navegación principal">
+        <a href="../../index.html#inicio">Inicio</a><a href="../../index.html#sobre-mi">Sobre mí</a><a href="../../proyectos/">Proyectos</a><a href="../../index.html#docencia">Docencia</a><a href="../../index.html#investigacion">Investigación</a><a href="/recursos/">Aprende</a><a href="../index.html">Blog</a><a href="../../index.html#contacto">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+        <button class="icon-button menu-toggle" type="button" aria-label="Abrir menú" aria-controls="navegacion" aria-expanded="false" hidden><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="contenido" class="section container reading-page">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <ol><li><a href="../../index.html">Inicio</a></li><li><a href="../index.html">Blog</a></li><li aria-current="page">¿Para qué enseñar Arduino y ESP32 si en la industria se usan PLC?</li></ol>
+    </nav>
+    <article>
+      <header class="article-heading">
+        <div class="article-categories"><span class="article-category">Ingeniería</span><span class="article-category">Educación</span><span class="article-category">Robótica</span></div>
+        <h1>¿Para qué enseñar Arduino y ESP32 si en la industria se usan PLC?</h1>
+        <p class="section-intro">En la pelea por decidir qué tarjeta sirve en la vida real, se nos olvida preguntar quién va a contestar el teléfono si la máquina falla a las dos de la mañana.</p>
+        <time datetime="2026-12-28">28 de diciembre de 2026</time>
+      </header>
+      <div class="article-body">
+        <p>Hay una discusión que se repite con frecuencia cuando alguien muestra en redes sociales un proyecto de un colegio o de una universidad hecho con Arduino o con un ESP32.</p>
+        <p>«Eso en la vida real no sirve. En la industria se trabaja con PLC».</p>
+        <p>Y enseguida aparece alguien dispuesto a demostrar que con un ESP32, por una fracción de lo que cuesta un PLC, puede hacer lo mismo.</p>
+        <p>A esas alturas de la pelea dan ganas de devolverse al video para ver qué era lo que había construido el estudiante. Ya nadie está hablando de su proyecto.</p>
+        <h2>Al que trabaja en la planta le entiendo la preocupación</h2>
+        <p>Supongamos que tengo a mi cargo una línea de producción. La empresa utiliza controladores lógicos programables (PLC) de una determinada familia. El personal de mantenimiento sabe diagnosticarlos, tiene copias de los programas y cuenta con repuestos en la planta.</p>
+        <p>Llego yo, muy contenta, con una tarjeta de desarrollo que cuesta muchísimo menos y les muestro que también puedo poner a funcionar la banda transportadora.</p>
+        <p>Seguramente me van a hacer una pregunta bastante incómoda.</p>
+        <p><strong>Si esto falla a las dos de la mañana, ¿hay que llamarla a usted?</strong></p>
+        <p>Ahí se me puede acabar el entusiasmo por el ahorro. ¿Cuánto le cuesta a esa empresa una hora de producción detenida? ¿Quién va a dar soporte al equipo cuando yo ya no esté? ¿Cómo comprobé que funciona con las señales eléctricas de esa máquina y en las condiciones de esa planta?</p>
+        <p>Si un programa de formación en automatización industrial termina y sus estudiantes nunca han tenido la oportunidad de programar un PLC, diagnosticar una falla o interpretar el programa que dejó otra persona, me parece muy válido cuestionarlo.</p>
+        <p>Ahora bien, ¿cómo llegamos de ahí a decir que en los colegios y las universidades estamos perdiendo el tiempo enseñando Arduino y ESP32?</p>
+        <h2>¿Y dónde empieza la vida real?</h2>
+        <p>En mi casa, por ejemplo, el proyecto para una feria escolar fue un comedero automático para mascotas con un ESP32, un servomotor y piezas impresas en 3D.</p>
+        <p>Me encantaría saber en qué momento ese comedero adquiere utilidad en la vida real. ¿Cuando lo retiran de la mesa de la feria y lo ponen en el piso de la casa? ¿O habría que instalarle primero un PLC?</p>
+        <p>A mi gata, hasta donde tengo entendido, le interesa que caiga la comida.</p>
+        <p>Y ahí hay un detalle. El programa puede registrar que a las seis de la mañana se activó el servomotor. Si el concentrado se quedó atascado, tendremos un registro impecable y una gata con hambre.</p>
+        <p>Si lo único que hacemos es cambiar el ESP32 por un PLC, podemos terminar con un registro igual de impecable y la misma gata con hambre.</p>
+        <p>Ahora, si el estudiante me propone pesar el plato antes y después de servir la porción, ya tenemos algo que probar. ¿Cuánto debe aumentar el peso? ¿Qué hará el programa si el peso sigue igual? Esas preguntas se las haría con cualquiera de los dos controladores.</p>
+        <h2>¿De qué lado ponemos al Arduino Opta?</h2>
+        <p>Hay algo que me causa mucha gracia de esa pelea entre Arduino y los PLC. Si llevo a clase un <a href="https://docs.arduino.cc/hardware/opta" hreflang="en">Arduino Opta</a>, ¿en cuál de los dos bandos me ubican?</p>
+        <p>Resulta que Opta es un micro-PLC que Arduino desarrolló en colaboración con Finder. Se puede programar desde el entorno de Arduino y también en lenguajes de automatización industrial como el diagrama de escalera, conocido como <em lang="en">Ladder</em>.</p>
+        <p>Algo parecido ocurre cuando alguien ve un ESP32 en una protoboard y se imagina que así, con los mismos cablecitos, tendría que ir instalado en una fábrica. Una cosa es la tarjeta que utilizamos para experimentar y otra el equipo que una empresa diseña alrededor de ese microcontrolador. Por ejemplo, <a href="https://www.espressif.com/en/news/ESP32_VAS" hreflang="en">VocalZoom incorporó el ESP32 en sensores industriales</a> capaces de detectar anomalías en las vibraciones de una máquina.</p>
+        <p>Y todavía nos faltan los que llegan a la discusión a preguntar por la Raspberry Pi y la NVIDIA Jetson.</p>
+        <p>Volvamos a la banda transportadora. Supongamos que ahora lleva botellas y necesitamos identificar cuáles salen sin tapa. Un PLC podría controlar el avance de la banda, una Jetson podría procesar las imágenes de una cámara y una Raspberry Pi podría mostrar los resultados de la inspección.</p>
+        <p>En ese momento me gustaría que algún estudiante levantara la mano y preguntara si, para saber si la botella tiene tapa, nos bastaría con un sensor.</p>
+        <p>¡Esa sí es una discusión que me gustaría tener en clase!</p>
+        <h2>La pelea que llevaría al salón</h2>
+        <p>Les propondría a dos grupos construir una maqueta que cuente las botellas que pasan por la banda e indique cuántas van sin tapa. A uno le entregaría un PLC y al otro, una tarjeta con ESP32. Les pediría que incluyeran en el presupuesto todo lo que necesitaron para poner a funcionar su solución y que dejaran por escrito cómo detectar y corregir una falla.</p>
+        <p>El día de la sustentación les pediría que intercambiaran los proyectos.</p>
+        <p>Cada grupo tendría que poner a funcionar el equipo que construyeron sus compañeros, con la documentación que recibieron y sin poder preguntarles nada a los autores. Después les pasaría diez botellas, tres de ellas sin tapa. Si el sistema cuenta solo dos de las tres, ¿por dónde empezarían a buscar la falla?</p>
+        <p>Me daría mucha curiosidad saber si, después de ese ejercicio, seguiríamos discutiendo únicamente por el precio de la tarjeta. Y también si el grupo que recibió el PLC tendría tan garantizada la victoria como algunos suponen.</p>
+        <p>Porque a las dos de la mañana, en esa fábrica que imaginamos al comienzo, <strong>el estudiante que hoy está leyendo el programa de su compañero podría ser quien tenga que contestar el teléfono.</strong></p>
+        <aside class="video-note" aria-label="Microvideos de Mesa STEAM">
+          <p><strong>Antes de que te vayas…</strong> Recuerda que sigo publicando microvideos de <a href="robotica-educativa-en-un-minuto.html">Mesa STEAM</a> en <a href="https://www.tiktok.com/@lelyliliana">TikTok</a>, <a href="https://www.youtube.com/@lelyliliana">YouTube</a> y <a href="https://www.linkedin.com/in/lelyliliana">LinkedIn</a>. Si te animas, cuéntame en los comentarios con qué resolverías lo de las botellas y por qué.</p>
+        </aside>
+      </div>
+    </article>
+    <nav class="article-pagination" aria-label="Navegación entre artículos"><a href="humano-demasiado-humano.html" rel="next"><span>Artículo siguiente</span>¿Será la inteligencia artificial lo más humano que hemos creado?</a></nav>
+    <div class="back-to-blog"><a class="button button-secondary" href="../index.html">Volver al blog</a></div>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-top"><div><strong>Leli Liliana Díaz Izquierdo</strong><p>Ingeniera de Sistemas<br>Colombia</p><ul class="social-links">
+    <li><a href="https://www.linkedin.com/in/lelyliliana" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg></a></li>
+    <li><a href="https://github.com/lelyliliana" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg></a></li>
+    <li><a href="https://orcid.org/0009-0001-5632-8764" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="icon" aria-hidden="true"><use href="#icon-orcid"/></svg></a></li>
+    <li><a href="https://www.youtube.com/@lelyliliana" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#icon-youtube"/></svg></a></li>
+    <li><a href="https://www.tiktok.com/@lelyliliana" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="icon" aria-hidden="true"><use href="#icon-tiktok"/></svg></a></li>
+  </ul></div><blockquote>“La tecnología cobra sentido cuando mejora la vida de las personas.”</blockquote></div><p class="copyright">© 2026 Leli Liliana Díaz Izquierdo. <span>Todos los derechos reservados.</span></p></div></footer>
+</body>
+</html>
