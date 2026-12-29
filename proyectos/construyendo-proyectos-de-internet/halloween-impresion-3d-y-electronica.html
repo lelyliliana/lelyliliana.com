@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ951VQD7P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    if (location.hostname === 'lelyliliana.com' || location.hostname === 'www.lelyliliana.com') {
+      // Omit query strings and fragments; never include form values or user identifiers.
+      gtag('config', 'G-NJ951VQD7P', {
+        page_location: location.origin + location.pathname,
+        page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        send_page_view: true
+      });
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cinco videos de Halloween 2025. Así adapté figuras impresas en 3D de MakerWorld con luces RGB, sensores, sonido, humidificadores y humo de discoteca en Sahagún, Colombia.">
+  <meta name="author" content="Leli Liliana Díaz Izquierdo">
+  <meta name="color-scheme" content="light dark">
+  <title>Halloween a mi manera · Figuras impresas en 3D y electrónica | Leli Liliana Díaz Izquierdo</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=eye-20260916">
+  <script src="../../assets/js/main.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Halloween a mi manera · Figuras impresas en 3D y electrónica",
+  "url": "https://lelyliliana.com/proyectos/construyendo-proyectos-de-internet/halloween-impresion-3d-y-electronica.html",
+  "description": "Cinco videos de Halloween 2025. Así adapté figuras impresas en 3D de MakerWorld con luces RGB, sensores, sonido, humidificadores y humo de discoteca en Sahagún, Colombia.",
+  "inLanguage": "es-CO",
+  "author": {
+    "@type": "Person",
+    "name": "Leli Liliana Díaz Izquierdo",
+    "@id": "https://lelyliliana.com/#leli"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 5,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "La casa calabaza",
+        "url": "https://www.youtube.com/shorts/EfnB1bf0GL8",
+        "image": "https://i.ytimg.com/vi/EfnB1bf0GL8/hqdefault.jpg",
+        "description": "Una casita iluminada con una puerta verde y un fantasma al lado."
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "El caldero",
+        "url": "https://www.youtube.com/shorts/xLipsEJL_y4",
+        "image": "https://i.ytimg.com/vi/xLipsEJL_y4/hqdefault.jpg",
+        "description": "Luces de colores y niebla sobre el borde del caldero."
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "El árbol embrujado",
+        "url": "https://www.youtube.com/shorts/Z2rvz_WBZSA",
+        "image": "https://i.ytimg.com/vi/Z2rvz_WBZSA/hqdefault.jpg",
+        "description": "Los ojos y la sonrisa del árbol se iluminan desde el interior."
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "La rueda de Halloween",
+        "url": "https://www.youtube.com/shorts/WvDBHJhyJAk",
+        "image": "https://i.ytimg.com/vi/WvDBHJhyJAk/hqdefault.jpg",
+        "description": "Una calabaza en el centro de la rueda y luces en los soportes."
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "El hechizo musical",
+        "url": "https://www.youtube.com/shorts/G8Yvr4uCh9Q",
+        "image": "https://i.ytimg.com/vi/G8Yvr4uCh9Q/hqdefault.jpg",
+        "description": "El circuito con ESP32, los cables y el parlante detrás del sonido."
+      }
+    ]
+  }
+}
+  </script>
+  <style>
+    .spook-gallery { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,1.6vw,20px); margin-bottom:2rem; }
+    .reading-page .spook-gallery a.spook-clip { display:block; font-size:.95rem; line-height:1.5; color:var(--color-text); text-decoration:none; border-radius:12px; }
+    .spook-clip strong { display:block; font-size:1.08rem; color:var(--color-primary); margin:.75rem 0 .3rem; line-height:1.3; }
+    .spook-clip:hover strong { text-decoration:underline; }
+    .spook-poster { display:flex; align-items:flex-end; justify-content:center; aspect-ratio:9/16; background:#150f26 center/cover no-repeat; border-radius:12px; padding-bottom:.8rem; box-shadow:inset 0 -56px 48px -30px #080415; }
+    .spook-poster span { background:#160f2bee; color:white; border:1px solid #ffffff66; border-radius:25px; padding:.34rem .7rem; font-size:.8rem; font-weight:600; }
+    .spook-clip:hover .spook-poster span, .spook-clip:focus-visible .spook-poster span { background:#622999; }
+    .spook-lab { background:#17122a; color:#fcf7ff; border-radius:18px; margin-block:2rem; padding:clamp(18px,3vw,34px); }
+    .spook-lab h2 { color:#ffbf79; margin:0 0 .7rem; }
+    .spook-lab p { margin:0; }
+    .spook-mixer:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:1.5rem; margin:1rem 0; }
+    .spook-mixer svg { display:block; width:100%; max-width:400px; margin:auto; }
+    .spook-mixer label { display:grid; grid-template-columns:4rem 1fr 2.3rem; gap:.5rem; font-size:1rem; align-items:center; }
+    .spook-mixer input { margin:0; min-width:0; width:100%; height:44px; cursor:pointer; }
+    .spook-mixer output { text-align:right; font-variant-numeric:tabular-nums; }
+    .spook-mixer button { border:1px solid #ffd098; border-radius:8px; background:#ffd098; color:#1d102b; padding:.55rem 1rem; font-size:1rem; font-weight:650; margin:.65rem 0; }
+    .spook-mixer :focus-visible { outline-color:white; }
+    .spook-mixer [role=status] { display:block; font-size:.96rem; }
+    .spook-credit p:last-child { margin-bottom:0; }
+    @media(max-width:930px) { .spook-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:1.5rem; } }
+    @media(max-width:680px) {
+      .spook-mixer:not([hidden]) { grid-template-columns:1fr; gap:.4rem; }
+      .spook-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .reading-page .spook-gallery a.spook-clip:last-child { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+      .spook-clip:last-child .spook-poster { grid-row:1/3; }
+      .spook-clip:last-child strong { align-self:end; }
+    }
+  </style>
+  <link rel="canonical" href="https://lelyliliana.com/proyectos/construyendo-proyectos-de-internet/halloween-impresion-3d-y-electronica.html">
+  <meta property="og:title" content="Halloween a mi manera · Figuras impresas en 3D y electrónica">
+  <meta property="og:description" content="Cinco videos de Halloween 2025. Así adapté figuras impresas en 3D de MakerWorld con luces RGB, sensores, sonido, humidificadores y humo de discoteca en Sahagún, Colombia.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lelyliliana.com/proyectos/construyendo-proyectos-de-internet/halloween-impresion-3d-y-electronica.html">
+  <meta property="og:site_name" content="Leli Liliana Díaz Izquierdo">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://lelyliliana.com/assets/img/perfil.jpg">
+  <meta property="og:image:alt" content="Leli Liliana Díaz Izquierdo, ingeniera de sistemas y docente investigadora">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Halloween a mi manera · Figuras impresas en 3D y electrónica">
+  <meta name="twitter:description" content="Cinco videos de Halloween 2025. Así adapté figuras impresas en 3D de MakerWorld con luces RGB, sensores, sonido, humidificadores y humo de discoteca en Sahagún, Colombia.">
+  <meta name="twitter:image" content="https://lelyliliana.com/assets/img/perfil.jpg">
+  <meta name="twitter:image:alt" content="Leli Liliana Díaz Izquierdo, ingeniera de sistemas y docente investigadora">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6v15M3 3c4 0 6 1 9 3 3-2 5-3 9-3v15c-4 0-6 1-9 3-3-2-5-3-9-3Z"/></symbol>
+      <symbol id="icon-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="m10 8-4 8m8-8 4 8M8 19h8"/></symbol>
+      <symbol id="icon-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4M9 9h6v6H9Z"/></symbol>
+      <symbol id="icon-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m1-17a3 3 0 0 1 0 6m2 4a6 6 0 0 1 3 5v2"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+      <symbol id="icon-github" viewBox="0 0 24 24"><path d="M9 21v-4c-4 1-6-1-6-5a6 6 0 0 1 2-5V3l4 2a14 14 0 0 1 6 0l4-2v4a6 6 0 0 1 2 5c0 4-2 6-6 5v4M3 16c0 3 2 4 6 3"/></symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m4 0v-7m0 3c0-4 6-4 6 0v4M7 7h.01"/></symbol>
+      <symbol id="icon-orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 10v7m0-10h.01M11 7h2a5 5 0 0 1 0 10h-2Z"/></symbol>
+      <symbol id="icon-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></symbol>
+    </defs>
+  </svg>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/#inicio"><strong>Leli Liliana Díaz Izquierdo</strong><span>Ingeniera de Sistemas</span></a>
+      <nav id="navegacion" class="navigation" aria-label="Navegación principal">
+        <a href="/#inicio">Inicio</a><a href="/#sobre-mi">Sobre mí</a><a href="../">Proyectos</a><a href="/#docencia">Docencia</a><a href="/#investigacion">Investigación</a><a href="../../recursos/">Recursos</a><a href="../../blog/">Blog</a><a href="/#contacto">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" hidden><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+        <button class="icon-button menu-toggle" type="button" aria-label="Abrir menú" aria-controls="navegacion" aria-expanded="false" hidden><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="contenido" class="section container reading-page technical-project">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li><a href="/proyectos/">Proyectos</a></li><li><a href="./">Construyendo Proyectos de Internet</a></li><li aria-current="page">Halloween a mi manera</li></ol></nav>
+    <article>
+      <header class="article-heading">
+        <div class="project-labels"><span class="series-label">Proyecto #5</span><span class="series-label">Impresión 3D y electrónica</span></div>
+        <h1>Halloween a mi manera</h1>
+        <p class="section-intro">Veo un árbol con una sonrisa tallada en el tronco y ya estoy pensando dónde esconderle las luces para que se le enciendan los ojos.</p>
+      </header>
+      <div class="article-body">
+        <p>Halloween es una de las épocas del año que más me gustan. Con unas luces RGB, un sensor y un poco de imaginación puedo hacer maravillas. Y si tengo a la mano un humidificador, ya estoy pensando en un caldero.</p>
+        <section aria-labelledby="gallery-title">
+          <h2 id="gallery-title">Cinco videos de mi Halloween de 2025</h2>
+          <div class="spook-gallery">
+            <a href="https://www.youtube.com/shorts/EfnB1bf0GL8" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="La casa calabaza. Una casita iluminada con una puerta verde y un fantasma al lado. Ver en YouTube">
+              <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/EfnB1bf0GL8/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
+              <strong>La casa calabaza</strong>
+              <span>Una casita iluminada con una puerta verde y un fantasma al lado.</span>
+            </a>
+            <a href="https://www.youtube.com/shorts/xLipsEJL_y4" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="El caldero. Luces de colores y niebla sobre el borde del caldero. Ver en YouTube">
+              <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/xLipsEJL_y4/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
+              <strong>El caldero</strong>
+              <span>Luces de colores y niebla sobre el borde del caldero.</span>
+            </a>
+            <a href="https://www.youtube.com/shorts/Z2rvz_WBZSA" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="El árbol embrujado. Los ojos y la sonrisa del árbol se iluminan desde el interior. Ver en YouTube">
+              <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/Z2rvz_WBZSA/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
+              <strong>El árbol embrujado</strong>
+              <span>Los ojos y la sonrisa del árbol se iluminan desde el interior.</span>
+            </a>
+            <a href="https://www.youtube.com/shorts/WvDBHJhyJAk" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="La rueda de Halloween. Una calabaza en el centro de la rueda y luces en los soportes. Ver en YouTube">
+              <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/WvDBHJhyJAk/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
+              <strong>La rueda de Halloween</strong>
+              <span>Una calabaza en el centro de la rueda y luces en los soportes.</span>
+            </a>
+            <a href="https://www.youtube.com/shorts/G8Yvr4uCh9Q" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="El hechizo musical. El circuito con ESP32, los cables y el parlante detrás del sonido. Ver en YouTube">
+              <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/G8Yvr4uCh9Q/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
+              <strong>El hechizo musical</strong>
+              <span>El circuito con ESP32, los cables y el parlante detrás del sonido.</span>
+            </a>
+          </div>
+        </section>
+        <h2>Lo que hago después de imprimir</h2>
+        <p>Encontré todas estas figuras en <a href="https://makerworld.com/" target="_blank" rel="noopener noreferrer">MakerWorld</a>. A veces el diseñador recomienda ciertos componentes, pero casi siempre termino escogiendo los míos. En otros casos, la figura se diseñó solo como adorno y me toca pensar cómo incorporarle la electrónica.</p>
+        <p>Ahí empieza la parte que más disfruto. ¿Dónde pongo la luz para que se vea la sonrisa del árbol y quede oculto el LED? ¿Qué tal si la figura espera a que alguien se acerque para hacer un sonido?</p>
+        <p>Para los efectos de niebla usé <strong>humo de discoteca junto con los humidificadores</strong>. Me encanta cómo se ve la luz de colores entre la niebla. Y para el sonido, según lo que quiera conseguir, uso un zumbador <em>(buzzer)</em> o un parlante. En el último video se ve el nido de cables que hay detrás de ese hechizo musical.</p>
+        <section class="spook-lab" aria-labelledby="rgb-title">
+          <h2 id="rgb-title">¿De qué color sería tu calabaza?</h2>
+          <p>Imagina que una calabaza enciende los ojos cuando alguien se acerca. Mezcla rojo, verde y azul para elegir el color de la luz. Después simula lo que detectaría el sensor al alejarte y volver.</p>
+          <div class="spook-mixer" hidden>
+            <svg viewBox="0 0 360 250" role="img" aria-label="Calabaza con ojos y sonrisa iluminados por la mezcla RGB">
+              <defs>
+                <radialGradient id="rind" cx=".42" cy=".3" r=".75"><stop stop-color="#ee7933"/><stop offset=".65" stop-color="#bc451a"/><stop offset="1" stop-color="#57172d"/></radialGradient>
+                <radialGradient id="halo"><stop stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+                <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+                <path id="face" d="M97 103L155 125 Q125 153 97 103ZM263 103L205 125 Q235 153 263 103ZM168 149L180 131L192 149ZM92 146Q110 161 134 165L136 175L151 177L151 167Q180 173 209 167L209 177L224 175L226 165Q250 161 268 146Q239 191 202 195L201 185L186 186L186 197Q128 200 92 146Z"/>
+              </defs>
+              <g id="pumpkin" color="#ffae23">
+                <ellipse cx="180" cy="132" rx="180" ry="122" fill="url(#halo)" opacity=".6"/>
+                <ellipse cx="180" cy="219" rx="137" ry="11" fill="#09061a"/>
+                <path d="M163 72Q179 48 161 18L188 10Q205 43 191 71Z" fill="#7c904f" stroke="#323024" stroke-width="5"/>
+                <path d="M182 59Q216 21 247 50Q259 63 241 68Q226 67 234 57" fill="none" stroke="#94a956" stroke-width="5" stroke-linecap="round"/>
+                <g fill="url(#rind)" stroke="#7e2b24" stroke-width="3">
+                  <ellipse cx="106" cy="139" rx="59" ry="75"/><ellipse cx="254" cy="139" rx="59" ry="75"/>
+                  <ellipse cx="141" cy="137" rx="60" ry="84"/><ellipse cx="219" cy="137" rx="60" ry="84"/>
+                  <ellipse cx="180" cy="138" rx="52" ry="88"/>
+                </g>
+                <use href="#face" stroke="#42162b" stroke-width="6" stroke-linejoin="round"/>
+                <use href="#face" fill="currentColor" filter="url(#blur)"/>
+                <use href="#face" fill="currentColor"/>
+              </g>
+            </svg>
+            <div>
+              <label>Rojo<input id="red" type="range" min="0" max="255" value="255" style="accent-color:#ff795d"><output for="red">255</output></label>
+              <label>Verde<input id="green" type="range" min="0" max="255" value="110" style="accent-color:#81e8ac"><output for="green">110</output></label>
+              <label>Azul<input id="blue" type="range" min="0" max="255" value="15" style="accent-color:#8abaff"><output for="blue">15</output></label>
+              <button type="button" id="sensor">Simular que me alejo</button>
+              <span role="status" id="light-status"></span>
+            </div>
+          </div>
+          <p><strong>Reto para el aula.</strong> ¿Cómo conseguirías una luz morada? Prueba con rojo y azul, deja el verde en cero y cambia la intensidad de cada uno. ¿Qué pasa con tu mezcla cuando el sensor vuelve a detectar a alguien?</p>
+        </section>
+        <aside class="project-credit spook-credit" aria-labelledby="source-title">
+          <h2 id="source-title">Créditos del montaje</h2>
+          <p>Los diseños 3D pertenecen a sus respectivos autores en MakerWorld. Yo imprimí las piezas, adapté la electrónica y preparé las escenas que comparto en <a href="https://www.youtube.com/@lelyliliana/shorts">mi canal de YouTube</a>.</p>
+        </aside>
+        <p>Si te gusta la <a href="/robotica-educativa/">robótica educativa</a>, también puedes ver cómo le di movimiento a un <a href="ojo-animatronico-con-esp32.html">ojo animatrónico con ESP32</a> o explorar otras <a href="/educacion-stem/">actividades STEM</a>.</p>
+      </div>
+      <aside class="project-series" aria-labelledby="project-series-title">
+        <h2 id="project-series-title">Construyendo Proyectos de Internet</h2>
+        <a class="button button-secondary" href="./">Ver proyectos de la serie</a>
+      </aside>
+    </article>
+    <nav class="article-pagination" aria-label="Navegación entre proyectos"><a href="brazo-hidraulico-con-jeringas.html" rel="prev"><span>Proyecto anterior</span>Brazo hidráulico con jeringas</a></nav>
+    <div class="back-to-blog"><a class="button button-secondary" href="/proyectos/">Volver a proyectos</a></div>
+  </main>
+  <script>
+    (() => {
+      const mixer = document.querySelector('.spook-mixer');
+      const channels = [...mixer.querySelectorAll('input')];
+      const sensor = document.getElementById('sensor');
+      let near = true;
+      function render() {
+        const values = channels.map(input => {
+          input.nextElementSibling.value = input.value;
+          return input.valueAsNumber;
+        });
+        const lit = near && values.some(value => value > 0);
+        document.getElementById('pumpkin').setAttribute('color', lit ? 'rgb(' + values.join(',') + ')' : '#180c18');
+        sensor.textContent = near ? 'Simular que me alejo' : 'Simular que me acerco';
+        document.getElementById('light-status').textContent = near
+          ? (lit ? 'Presencia detectada. Luz encendida.' : 'Presencia detectada. Los tres canales están en cero.')
+          : 'Sin presencia. Luz apagada.';
+      }
+      sensor.addEventListener('click', () => { near = !near; render(); });
+      mixer.addEventListener('input', render);
+      render();
+      mixer.hidden = false;
+    })();
+  </script>
+
+  <leli-cafe></leli-cafe>
+  <script defer src="/assets/js/cafe-v2.js"></script>
+  <footer class="site-footer"><div class="container"><div class="footer-top"><div><strong>Leli Liliana Díaz Izquierdo</strong><p>Ingeniera de Sistemas<br>Colombia</p><ul class="social-links">
+    <li><a href="https://www.linkedin.com/in/lelyliliana" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg></a></li>
+    <li><a href="https://github.com/lelyliliana" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg></a></li>
+    <li><a href="https://orcid.org/0009-0001-5632-8764" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="icon" aria-hidden="true"><use href="#icon-orcid"/></svg></a></li>
+    <li><a href="https://www.youtube.com/@lelyliliana" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#icon-youtube"/></svg></a></li>
+  </ul></div><blockquote>“La tecnología cobra sentido cuando mejora la vida de las personas.”</blockquote></div><p class="copyright">© 2026 Leli Liliana Díaz Izquierdo. <span>Todos los derechos reservados.</span></p></div></footer>
+</body>
+</html>
