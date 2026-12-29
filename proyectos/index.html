@@ -120,5 +120,43 @@
     <li><a href="https://www.youtube.com/@lelyliliana" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#icon-youtube"/></svg></a></li>
     <li><a href="https://www.tiktok.com/@lelyliliana" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="icon" aria-hidden="true"><use href="#icon-tiktok"/></svg></a></li>
   </ul></div><blockquote>“La tecnología cobra sentido cuando mejora la vida de las personas.”</blockquote></div><p class="copyright">© 2026 Leli Liliana Díaz Izquierdo. <span>Todos los derechos reservados.</span></p></div></footer>
+  <script>
+    (() => {
+      const link = document.querySelector('a[download="Aula-en-juego.html"]');
+      if (!link || location.protocol === 'file:') return;
+      const notice = document.createElement('p');
+      notice.setAttribute('role','status');
+      notice.hidden = true;
+      link.parentNode.after(notice);
+      link.addEventListener('click', async function downloadAppFile(event) {
+        if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if(link.hasAttribute('aria-busy')) return;
+        link.setAttribute('aria-busy','true');
+        notice.hidden = false;
+        notice.textContent = 'Preparando el archivo…';
+        try {
+          const response = await fetch(link.href);
+          if(!response.ok) throw new Error();
+          const html = await response.text();
+          if(!html.includes('window.STARTER_GAME =') || !html.trim().endsWith('</html>')) throw new Error();
+          const url = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}));
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = link.download;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url),60000);
+          notice.textContent = 'Busca Aula-en-juego.html en Descargas y ábrelo con tu navegador.';
+        } catch {
+          notice.textContent = 'No pudimos preparar el archivo. Revisa tu conexión y vuelve a pulsar el botón para descargarlo directamente.';
+          link.removeEventListener('click', downloadAppFile);
+        } finally {
+          link.removeAttribute('aria-busy');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
