@@ -90,6 +90,13 @@
   <style>
     .spook-gallery { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,1.6vw,20px); margin-bottom:2rem; }
     .reading-page .spook-gallery a.spook-clip { display:block; font-size:.95rem; line-height:1.5; color:var(--color-text); text-decoration:none; border-radius:12px; }
+    .spook-design { display:flex; flex-direction:column; gap:.7rem; min-width:0; }
+    .spook-byline { font-size:.91rem; line-height:1.45; margin-top:auto; border-top:1px solid var(--color-border); padding-top:.65rem; }
+    .spook-byline a { display:block; font-weight:600; padding:.22rem 0; }
+    .reading-page .spook-credit .model-list a { text-decoration:none; }
+    .spook-credit .model-list svg { flex-shrink:0; }
+    .spook-credit .model-list strong { display:block; text-decoration:underline; text-underline-offset:3px; }
+    .spook-credit .model-list small { display:block; color:var(--color-text); margin-top:.4rem; font-size:.94rem; font-weight:400; }
     .spook-clip strong { display:block; font-size:1.08rem; color:var(--color-primary); margin:.75rem 0 .3rem; line-height:1.3; }
     .spook-clip:hover strong { text-decoration:underline; }
     .spook-poster { display:flex; align-items:flex-end; justify-content:center; aspect-ratio:9/16; background:#150f26 center/cover no-repeat; border-radius:12px; padding-bottom:.8rem; box-shadow:inset 0 -56px 48px -30px #080415; }
@@ -106,18 +113,18 @@
     .spook-mixer button { border:1px solid #ffd098; border-radius:8px; background:#ffd098; color:#1d102b; padding:.55rem 1rem; font-size:1rem; font-weight:650; margin:.65rem 0; }
     .spook-mixer :focus-visible { outline-color:white; }
     .spook-mixer [role=status] { display:block; font-size:.96rem; }
-    .spook-credit .model-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:12px; padding:0; list-style:none; margin:0 0 1.3rem; }
+    .spook-credit .model-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr)); gap:12px; padding:0; list-style:none; margin:0 0 1.3rem; }
     .spook-credit .model-list li { margin:0; }
-    .spook-credit .model-list a { display:flex; align-items:center; justify-content:space-between; gap:.5rem; height:100%; padding:.8rem; border:1px solid var(--color-border); border-radius:8px; background:var(--color-background); font-size:1rem; font-weight:600; }
+    .spook-credit .model-list a { display:flex; align-items:center; justify-content:space-between; gap:.5rem; height:100%; padding:.8rem; border:1px solid var(--color-border); border-radius:8px; background:var(--color-background); font-size:1rem; line-height:1.45; font-weight:600; }
     .spook-credit .model-list a:hover { border-color:currentColor; }
     .spook-credit p:last-child { margin-bottom:0; }
     @media(max-width:930px) { .spook-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:1.5rem; } }
     @media(max-width:680px) {
       .spook-mixer:not([hidden]) { grid-template-columns:1fr; gap:.4rem; }
       .spook-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .reading-page .spook-gallery a.spook-clip:last-child { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
-      .spook-clip:last-child .spook-poster { grid-row:1/3; }
-      .spook-clip:last-child strong { align-self:end; }
+      .reading-page .spook-gallery > a.spook-clip:last-child { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+      .spook-gallery > .spook-clip:last-child .spook-poster { grid-row:1/3; }
+      .spook-gallery > .spook-clip:last-child strong { align-self:end; }
     }
   </style>
   <link rel="canonical" href="https://lelyliliana.com/proyectos/construyendo-proyectos-de-internet/halloween-impresion-3d-y-electronica.html">
@@ -176,26 +183,38 @@
         <section aria-labelledby="gallery-title">
           <h2 id="gallery-title">Cinco videos de mi Halloween de 2025</h2>
           <div class="spook-gallery">
-            <a href="https://www.youtube.com/shorts/EfnB1bf0GL8" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="La casa calabaza. Una casita iluminada con una puerta verde y un fantasma al lado. Ver en YouTube">
-              <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/EfnB1bf0GL8/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
-              <strong>La casa calabaza</strong>
-              <span>Una casita iluminada con una puerta verde y un fantasma al lado.</span>
-            </a>
-            <a href="https://www.youtube.com/shorts/xLipsEJL_y4" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="El caldero. Luces de colores y niebla sobre el borde del caldero. Ver en YouTube">
-              <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/xLipsEJL_y4/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
-              <strong>El caldero</strong>
-              <span>Luces de colores y niebla sobre el borde del caldero.</span>
-            </a>
-            <a href="https://www.youtube.com/shorts/Z2rvz_WBZSA" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="El árbol embrujado. Los ojos y la sonrisa del árbol se iluminan desde el interior. Ver en YouTube">
-              <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/Z2rvz_WBZSA/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
-              <strong>El árbol embrujado</strong>
-              <span>Los ojos y la sonrisa del árbol se iluminan desde el interior.</span>
-            </a>
-            <a href="https://www.youtube.com/shorts/WvDBHJhyJAk" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="La rueda de Halloween. Una calabaza en el centro de la rueda y luces en los soportes. Ver en YouTube">
-              <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/WvDBHJhyJAk/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
-              <strong>La rueda de Halloween</strong>
-              <span>Una calabaza en el centro de la rueda y luces en los soportes.</span>
-            </a>
+            <div class="spook-design">
+              <a href="https://www.youtube.com/shorts/EfnB1bf0GL8" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="La casa calabaza. Una casita iluminada con una puerta verde y un fantasma al lado. Ver en YouTube">
+                <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/EfnB1bf0GL8/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
+                <strong>La casa calabaza</strong>
+                <span>Una casita iluminada con una puerta verde y un fantasma al lado.</span>
+              </a>
+              <div class="spook-byline">Diseño 3D de <a href="https://makerworld.com/models/634271" target="_blank" rel="noopener noreferrer" aria-label="Mimi home deco, modelo de Casa calabaza en MakerWorld">Mimi home deco</a></div>
+            </div>
+            <div class="spook-design">
+              <a href="https://www.youtube.com/shorts/xLipsEJL_y4" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="El caldero. Luces de colores y niebla sobre el borde del caldero. Ver en YouTube">
+                <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/xLipsEJL_y4/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
+                <strong>El caldero</strong>
+                <span>Luces de colores y niebla sobre el borde del caldero.</span>
+              </a>
+              <div class="spook-byline">Diseño 3D de <a href="https://makerworld.com/models/3448310" target="_blank" rel="noopener noreferrer" aria-label="MariuS_BL, modelo de Caldero brillante de Halloween en MakerWorld">MariuS_BL</a></div>
+            </div>
+            <div class="spook-design">
+              <a href="https://www.youtube.com/shorts/Z2rvz_WBZSA" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="El árbol embrujado. Los ojos y la sonrisa del árbol se iluminan desde el interior. Ver en YouTube">
+                <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/Z2rvz_WBZSA/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
+                <strong>El árbol embrujado</strong>
+                <span>Los ojos y la sonrisa del árbol se iluminan desde el interior.</span>
+              </a>
+              <div class="spook-byline">Diseño 3D de <a href="https://makerworld.com/models/1798783" target="_blank" rel="noopener noreferrer" aria-label="MoonMyth, modelo de Árbol embrujado en MakerWorld">MoonMyth</a></div>
+            </div>
+            <div class="spook-design">
+              <a href="https://www.youtube.com/shorts/WvDBHJhyJAk" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="La rueda de Halloween. Una calabaza en el centro de la rueda y luces en los soportes. Ver en YouTube">
+                <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/WvDBHJhyJAk/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
+                <strong>La rueda de Halloween</strong>
+                <span>Una calabaza en el centro de la rueda y luces en los soportes.</span>
+              </a>
+              <div class="spook-byline">Diseño 3D de <a href="https://makerworld.com/models/1871591" target="_blank" rel="noopener noreferrer" aria-label="GCV3D, modelo de Noria espeluznante V2 en MakerWorld">GCV3D</a></div>
+            </div>
             <a href="https://www.youtube.com/shorts/G8Yvr4uCh9Q" target="_blank" rel="noopener noreferrer" class="spook-clip" aria-label="El hechizo musical. El circuito con ESP32, los cables y el parlante detrás del sonido. Ver en YouTube">
               <span class="spook-poster" style="background-image:url('https://i.ytimg.com/vi/G8Yvr4uCh9Q/hqdefault.jpg')" aria-hidden="true"><span>&#9654; YouTube</span></span>
               <strong>El hechizo musical</strong>
@@ -204,7 +223,7 @@
           </div>
         </section>
         <h2>Lo que hago después de imprimir</h2>
-        <p>Encontré todas estas figuras en MakerWorld. Aquí puedes consultar las <a href="#modelos">cuatro fichas de los diseños</a>. A veces el diseñador recomienda ciertos componentes, pero casi siempre termino escogiendo los míos. En otros casos, la figura se diseñó solo como adorno y me toca pensar cómo incorporarle la electrónica.</p>
+        <p>Encontré estas figuras en MakerWorld. Al final te dejo las <a href="#modelos">cuatro fichas de los diseños</a>. A veces el diseñador recomienda ciertos componentes, pero casi siempre termino escogiendo los míos. En otros casos, la figura se diseñó solo como adorno y me toca pensar cómo incorporarle la electrónica.</p>
         <p>Ahí empieza la parte que más disfruto. ¿Dónde pongo la luz para que se vea la sonrisa del árbol y quede oculto el LED? ¿Qué tal si la figura espera a que alguien se acerque para hacer un sonido?</p>
         <p>Para los efectos de niebla usé <strong>humo de discoteca junto con los humidificadores</strong>. Me encanta cómo se ve la luz de colores entre la niebla. Y para el sonido, según lo que quiera conseguir, uso un zumbador <em>(buzzer)</em> o un parlante. En el último video se ve el nido de cables que hay detrás de ese hechizo musical.</p>
         <section class="spook-lab" aria-labelledby="rgb-title">
@@ -245,14 +264,14 @@
         </section>
         <aside class="project-credit spook-credit" id="modelos" aria-labelledby="source-title">
           <h2 id="source-title">Diseños y créditos</h2>
-          <p>Los diseños 3D son obra de distintos creadores de MakerWorld. En cada ficha puedes consultar el perfil de quien publicó el modelo y sus indicaciones para imprimirlo.</p>
+          <p>Estos son los cuatro diseños de MakerWorld que tomé como referencia. Cada enlace lleva a la ficha del modelo y a su creador.</p>
           <ul class="model-list" aria-label="Modelos en MakerWorld">
-            <li><a href="https://makerworld.com/models/634271" target="_blank" rel="noopener noreferrer">Modelo 634271 <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
-            <li><a href="https://makerworld.com/models/3448310" target="_blank" rel="noopener noreferrer">Modelo 3448310 <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
-            <li><a href="https://makerworld.com/models/1798783" target="_blank" rel="noopener noreferrer">Modelo 1798783 <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
-            <li><a href="https://makerworld.com/models/1871591" target="_blank" rel="noopener noreferrer">Modelo 1871591 <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
+            <li><a href="https://makerworld.com/models/634271" target="_blank" rel="noopener noreferrer"><span><strong>Casa calabaza</strong><small>Mimi home deco</small></span> <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
+            <li><a href="https://makerworld.com/models/3448310" target="_blank" rel="noopener noreferrer"><span><strong>Caldero brillante de Halloween</strong><small>MariuS_BL</small></span> <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
+            <li><a href="https://makerworld.com/models/1798783" target="_blank" rel="noopener noreferrer"><span><strong>Árbol embrujado</strong><small>MoonMyth</small></span> <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
+            <li><a href="https://makerworld.com/models/1871591" target="_blank" rel="noopener noreferrer"><span><strong>Noria espeluznante V2</strong><small>GCV3D</small></span> <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
           </ul>
-          <p>Yo imprimí las piezas, elegí los componentes electrónicos y preparé las escenas que comparto en <a href="https://www.youtube.com/@lelyliliana/shorts">mi canal de YouTube</a>.</p>
+          <p>Yo imprimí las piezas, adapté la electrónica y grabé los videos que comparto en <a href="https://www.youtube.com/@lelyliliana/shorts">mi canal de YouTube</a>.</p>
         </aside>
         <p>Si te gusta la <a href="/robotica-educativa/">robótica educativa</a>, también puedes ver cómo le di movimiento a un <a href="ojo-animatronico-con-esp32.html">ojo animatrónico con ESP32</a> o explorar otras <a href="/educacion-stem/">actividades STEM</a>.</p>
       </div>
