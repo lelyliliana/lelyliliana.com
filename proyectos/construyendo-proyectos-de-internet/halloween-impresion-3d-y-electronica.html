@@ -106,6 +106,10 @@
     .spook-mixer button { border:1px solid #ffd098; border-radius:8px; background:#ffd098; color:#1d102b; padding:.55rem 1rem; font-size:1rem; font-weight:650; margin:.65rem 0; }
     .spook-mixer :focus-visible { outline-color:white; }
     .spook-mixer [role=status] { display:block; font-size:.96rem; }
+    .spook-credit .model-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:12px; padding:0; list-style:none; margin:0 0 1.3rem; }
+    .spook-credit .model-list li { margin:0; }
+    .spook-credit .model-list a { display:flex; align-items:center; justify-content:space-between; gap:.5rem; height:100%; padding:.8rem; border:1px solid var(--color-border); border-radius:8px; background:var(--color-background); font-size:1rem; font-weight:600; }
+    .spook-credit .model-list a:hover { border-color:currentColor; }
     .spook-credit p:last-child { margin-bottom:0; }
     @media(max-width:930px) { .spook-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:1.5rem; } }
     @media(max-width:680px) {
@@ -200,7 +204,7 @@
           </div>
         </section>
         <h2>Lo que hago después de imprimir</h2>
-        <p>Encontré todas estas figuras en <a href="https://makerworld.com/" target="_blank" rel="noopener noreferrer">MakerWorld</a>. A veces el diseñador recomienda ciertos componentes, pero casi siempre termino escogiendo los míos. En otros casos, la figura se diseñó solo como adorno y me toca pensar cómo incorporarle la electrónica.</p>
+        <p>Encontré todas estas figuras en MakerWorld. Aquí puedes consultar las <a href="#modelos">cuatro fichas de los diseños</a>. A veces el diseñador recomienda ciertos componentes, pero casi siempre termino escogiendo los míos. En otros casos, la figura se diseñó solo como adorno y me toca pensar cómo incorporarle la electrónica.</p>
         <p>Ahí empieza la parte que más disfruto. ¿Dónde pongo la luz para que se vea la sonrisa del árbol y quede oculto el LED? ¿Qué tal si la figura espera a que alguien se acerque para hacer un sonido?</p>
         <p>Para los efectos de niebla usé <strong>humo de discoteca junto con los humidificadores</strong>. Me encanta cómo se ve la luz de colores entre la niebla. Y para el sonido, según lo que quiera conseguir, uso un zumbador <em>(buzzer)</em> o un parlante. En el último video se ve el nido de cables que hay detrás de ese hechizo musical.</p>
         <section class="spook-lab" aria-labelledby="rgb-title">
@@ -239,9 +243,16 @@
           </div>
           <p><strong>Reto para el aula.</strong> ¿Cómo conseguirías una luz morada? Prueba con rojo y azul, deja el verde en cero y cambia la intensidad de cada uno. ¿Qué pasa con tu mezcla cuando el sensor vuelve a detectar a alguien?</p>
         </section>
-        <aside class="project-credit spook-credit" aria-labelledby="source-title">
-          <h2 id="source-title">Créditos del montaje</h2>
-          <p>Los diseños 3D pertenecen a sus respectivos autores en MakerWorld. Yo imprimí las piezas, adapté la electrónica y preparé las escenas que comparto en <a href="https://www.youtube.com/@lelyliliana/shorts">mi canal de YouTube</a>.</p>
+        <aside class="project-credit spook-credit" id="modelos" aria-labelledby="source-title">
+          <h2 id="source-title">Diseños y créditos</h2>
+          <p>Los diseños 3D son obra de distintos creadores de MakerWorld. En cada ficha puedes consultar el perfil de quien publicó el modelo y sus indicaciones para imprimirlo.</p>
+          <ul class="model-list" aria-label="Modelos en MakerWorld">
+            <li><a href="https://makerworld.com/models/634271" target="_blank" rel="noopener noreferrer">Modelo 634271 <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
+            <li><a href="https://makerworld.com/models/3448310" target="_blank" rel="noopener noreferrer">Modelo 3448310 <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
+            <li><a href="https://makerworld.com/models/1798783" target="_blank" rel="noopener noreferrer">Modelo 1798783 <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
+            <li><a href="https://makerworld.com/models/1871591" target="_blank" rel="noopener noreferrer">Modelo 1871591 <svg width="17" height="17" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><use href="#icon-arrow"/></svg></a></li>
+          </ul>
+          <p>Yo imprimí las piezas, elegí los componentes electrónicos y preparé las escenas que comparto en <a href="https://www.youtube.com/@lelyliliana/shorts">mi canal de YouTube</a>.</p>
         </aside>
         <p>Si te gusta la <a href="/robotica-educativa/">robótica educativa</a>, también puedes ver cómo le di movimiento a un <a href="ojo-animatronico-con-esp32.html">ojo animatrónico con ESP32</a> o explorar otras <a href="/educacion-stem/">actividades STEM</a>.</p>
       </div>
