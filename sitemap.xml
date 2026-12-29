@@ -7,16 +7,25 @@
     <loc>https://lelyliliana.com/blog/</loc>
   </url>
   <url>
+    <loc>https://lelyliliana.com/blog/articulos/arduino-esp32-o-plc.html</loc>
+  </url>
+  <url>
     <loc>https://lelyliliana.com/blog/articulos/cuando-no-hay-internet-el-problema-no-es-ensenar.html</loc>
   </url>
   <url>
     <loc>https://lelyliliana.com/blog/articulos/de-la-robotica-educativa-a-la-impresion-creativa.html</loc>
   </url>
   <url>
+    <loc>https://lelyliliana.com/blog/articulos/del-amor-las-contrasenas-y-otros-chismes.html</loc>
+  </url>
+  <url>
     <loc>https://lelyliliana.com/blog/articulos/educar-en-el-uso-de-la-tecnologia-no-simplemente-prohibirla.html</loc>
   </url>
   <url>
     <loc>https://lelyliliana.com/blog/articulos/el-primer-golpe-bajo-de-la-ia.html</loc>
+  </url>
+  <url>
+    <loc>https://lelyliliana.com/blog/articulos/humano-demasiado-humano.html</loc>
   </url>
   <url>
     <loc>https://lelyliliana.com/blog/articulos/linux-nunca-habia-sido-tan-importante-como-ahora.html</loc>
@@ -28,6 +37,9 @@
     <loc>https://lelyliliana.com/blog/articulos/lo-que-he-aprendido-sobre-impresion-3d.html</loc>
   </url>
   <url>
+    <loc>https://lelyliliana.com/blog/articulos/mesa-steam-una-experiencia-para-compartir.html</loc>
+  </url>
+  <url>
     <loc>https://lelyliliana.com/blog/articulos/mesa-stem-diseno-entornos-educativos-interactivos.html</loc>
   </url>
   <url>
@@ -37,19 +49,34 @@
     <loc>https://lelyliliana.com/blog/articulos/no-existe-el-mejor-robot-existe-el-mas-adecuado-para-la-mision.html</loc>
   </url>
   <url>
+    <loc>https://lelyliliana.com/blog/articulos/php-estaba-muerto-hasta-que-hubo-que-actualizarlo.html</loc>
+  </url>
+  <url>
     <loc>https://lelyliliana.com/blog/articulos/por-que-los-estudiantes-si-quieren-aprender.html</loc>
   </url>
   <url>
     <loc>https://lelyliliana.com/blog/articulos/robotica-educativa-a-investigacion-aplicada.html</loc>
   </url>
   <url>
+    <loc>https://lelyliliana.com/blog/articulos/robotica-educativa-en-un-minuto.html</loc>
+  </url>
+  <url>
     <loc>https://lelyliliana.com/blog/articulos/robotica-educativa-puente-entre-curiosidad-e-innovacion.html</loc>
+  </url>
+  <url>
+    <loc>https://lelyliliana.com/blog/articulos/sali-a-vacaciones-y-termine-programando-el-almuerzo.html</loc>
   </url>
   <url>
     <loc>https://lelyliliana.com/blog/articulos/tipos-de-inteligencia-artificial-aplicada.html</loc>
   </url>
   <url>
     <loc>https://lelyliliana.com/blog/articulos/un-ano-despues-asi-cambio-mi-forma-de-crear-proyectos.html</loc>
+  </url>
+  <url>
+    <loc>https://lelyliliana.com/educacion-stem/</loc>
+  </url>
+  <url>
+    <loc>https://lelyliliana.com/inteligencia-artificial/</loc>
   </url>
   <url>
     <loc>https://lelyliliana.com/mesa-steam/</loc>
@@ -70,30 +97,15 @@
     <loc>https://lelyliliana.com/proyectos/construyendo-proyectos-de-internet/ojo-animatronico-con-esp32.html</loc>
   </url>
   <url>
+    <loc>https://lelyliliana.com/publicaciones/</loc>
+  </url>
+  <url>
     <loc>https://lelyliliana.com/publicaciones/mesa-stem.html</loc>
   </url>
   <url>
     <loc>https://lelyliliana.com/recursos/</loc>
   </url>
   <url>
-    <loc>https://lelyliliana.com/blog/articulos/mesa-steam-una-experiencia-para-compartir.html</loc>
-  </url>
-  <url>
-    <loc>https://lelyliliana.com/blog/articulos/php-estaba-muerto-hasta-que-hubo-que-actualizarlo.html</loc>
-  </url>
-  <url>
-    <loc>https://lelyliliana.com/blog/articulos/del-amor-las-contrasenas-y-otros-chismes.html</loc>
-  </url>
-  <url>
-    <loc>https://lelyliliana.com/blog/articulos/sali-a-vacaciones-y-termine-programando-el-almuerzo.html</loc>
-  </url>
-  <url>
-    <loc>https://lelyliliana.com/blog/articulos/robotica-educativa-en-un-minuto.html</loc>
-  </url>
-  <url>
-    <loc>https://lelyliliana.com/blog/articulos/humano-demasiado-humano.html</loc>
-  </url>
-  <url>
-    <loc>https://lelyliliana.com/blog/articulos/arduino-esp32-o-plc.html</loc>
+    <loc>https://lelyliliana.com/robotica-educativa/</loc>
   </url>
 </urlset>
