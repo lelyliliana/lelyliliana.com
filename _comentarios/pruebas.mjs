@@ -1,0 +1,31 @@
+import {initializeTestEnvironment,assertFails} from '@firebase/rules-unit-testing';
+import {doc,writeBatch,setDoc,getDoc,getDocs,collection,serverTimestamp} from 'firebase/firestore';
+import {readFileSync} from 'node:fs';
+const env=await initializeTestEnvironment({projectId:'demo-blog',firestore:{host:'127.0.0.1',port:8080,rules:readFileSync(new URL('firestore.rules',import.meta.url),'utf8').replace('AUTORA_VERIFICADA','author@example.com')}});
+try{
+const visitor=env.unauthenticatedContext().firestore();
+const user=(uid,provider='anonymous',email='')=>env.authenticatedContext(uid,{firebase:{sign_in_provider:provider},email_verified:true,email}).firestore();
+const reader=user('reader'), author=user('moderator','google.com','author@example.com'), other=user('other','google.com','other@example.com');
+const id='ABCDEF12345678901234', pending='pending/'+id,slug='arduino-esp32-o-plc',target='articles/'+slug+'/comments/'+id;
+const m={name:'Luis',slug,body:'¡Hola!\nOtra línea',parent:'',created:serverTimestamp()};
+const send=(db,name,data,uid='reader')=>{let b=writeBatch(db);b.set(doc(db,'limits',uid),{time:serverTimestamp(),id:name});b.set(doc(db,'pending',name),data);return b.commit()};
+await getDocs(collection(visitor,'articles',slug,'comments'));
+await assertFails(setDoc(doc(visitor,pending),m));
+await assertFails(setDoc(doc(reader,pending),m));
+await assertFails(setDoc(doc(reader,target),{...m,author:true}));
+await assertFails(send(reader,id,{...m,author:true}));
+await assertFails(send(reader,id,{...m,body:'www.spam.net'}));
+await assertFails(send(reader,id,{...m,parent:id}));
+await assertFails(send(reader,id,{...m,body:' '.repeat(8)}));
+await assertFails(send(reader,id,{...m,slug:'../escape'}));
+await send(reader,id,m);
+await assertFails(send(reader,'Z'+id.slice(1),m));
+await assertFails(getDoc(doc(visitor,pending)));
+await assertFails(getDoc(doc(reader,pending)));
+await assertFails(getDoc(doc(other,pending)));
+let d=await getDoc(doc(author,pending)); if(!d.exists())throw Error('pending');
+let b=writeBatch(author);b.set(doc(author,target),{...d.data(),author:false});b.delete(doc(author,pending));await b.commit();
+if(!(await getDoc(doc(visitor,target))).exists())throw Error('missing');
+await send(user('friend'),'Z'+id.slice(1),{...m,parent:id},'friend');
+console.log('PASS reglas de lectura, creación, moderación, suplantación, límite y respuestas');
+} finally {await env.cleanup()}

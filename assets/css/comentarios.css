@@ -1,0 +1,29 @@
+#comentarios { margin-block: 3rem 1rem; overflow-wrap: anywhere; color: var(--color-text); }
+#comentarios h2 { font-size: clamp(1.5rem,4vw,2rem); margin: 0 0 .75rem; }
+#comentarios .foro-panel { background:var(--color-light); border:1px solid var(--color-border); border-radius:16px; padding:clamp(1rem,4vw,2rem); }
+#comentarios .eyebrow { margin-bottom:.65rem; }
+#comentarios label { display:block; font-weight:600; font-size:.94rem; color:var(--color-primary); margin-top:1rem; }
+#comentarios input, #comentarios textarea {
+  display:block; width:100%; padding:.65rem .9rem; border:1px solid var(--color-muted);
+  border-radius:8px; font-family:inherit; font-weight:400; font-size:1rem; line-height:1.55;
+  color:var(--color-text); background:var(--color-background); margin-top:.25rem; resize:vertical;
+}
+#comentarios .foro-ayuda, #comentarios time { font-size:.875rem; color:var(--color-muted); line-height:1.5; }
+#comentarios .foro-fila { display:flex; align-items:center; gap:.25rem .85rem; flex-wrap:wrap; }
+#comentarios .foro-aparte { justify-content:space-between; }
+#comentarios .foro-aviso:not(:empty) { margin:1rem 0; color:var(--color-primary); font-weight:600; }
+#comentarios .foro-texto { white-space:pre-wrap; margin:.35rem 0 0; }
+#comentarios .foro-enlace { border:0; padding:.45rem 0; min-height:44px; background:transparent; font-size:.94rem; color:var(--color-accent); font-weight:600; }
+#comentarios button:hover { text-decoration:underline; }
+#comentarios button:disabled { opacity:.6; cursor:wait; }
+#comentarios .foro-firma { padding:.1em .65em; font-size:.78rem; font-weight:650; color:white; background:#0554ad; border-radius:6px; }
+#comentarios h3 { margin:2rem 0 1rem; }
+#comentarios .foro-mensaje { padding:1.1rem 0 .5rem; border-top:1px solid var(--color-border); }
+#comentarios .foro-respuesta { margin-left:clamp(.5rem,3vw,2rem); border-left:3px solid var(--color-border); padding-left:1rem; }
+#comentarios .foro-pie { margin:1.1rem 0 .2rem; }
+#comentarios .foro-pie small { flex:1 1 16rem; }
+#comentarios .foro-borrar { color:#b52323; }
+:root[data-theme="dark"] #comentarios .foro-borrar { color:#ffabab; }
+#comentarios .foro-trampa { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+@media (max-width:520px) { #comentarios .foro-pie .button { width:100%; margin-top:.65rem; } }
+#comentarios textarea { margin-bottom:.4rem; }

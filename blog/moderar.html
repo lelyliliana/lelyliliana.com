@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Moderar comentarios · Leli Liliana Díaz Izquierdo</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/comentarios.css">
+  <script type="module" src="../assets/js/comentarios.js"></script>
+</head>
+<body>
+  <main class="reading-page container" style="padding-block:2rem">
+    <a href="./">← Volver al blog</a>
+    <section id="comentarios" data-moderar aria-labelledby="titulo">
+      <p class="eyebrow">Leli Liliana Díaz Izquierdo · Blog</p>
+      <h1 id="titulo">Moderar comentarios</h1>
+      <div class="foro-panel">
+        <p id="sesion">Acceso reservado a la autora del blog.</p>
+        <div class="foro-fila">
+          <button type="button" id="entrar" class="button button-primary" hidden>Entrar con Google</button>
+          <button type="button" id="actualizar" class="button button-primary" hidden>Actualizar bandeja</button>
+          <button type="button" id="salir" class="foro-enlace" hidden>Cerrar sesión</button>
+        </div>
+      </div>
+      <div class="foro-aviso" role="status">Cargando la bandeja…</div>
+      <div id="pendientes"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -86,3 +86,8 @@
     sectionLinks.forEach(link => observer.observe(document.getElementById(link.getAttribute('href').slice(1))));
   }
 })();
+
+// Todas las entradas comparten esta carga. Las redirecciones no tienen <article>.
+if (location.pathname.includes('/blog/articulos/') && document.querySelector('main article')) {
+  import('./comentarios.js').catch(() => console.warn('No se pudo cargar la sección de comentarios.'));
+}

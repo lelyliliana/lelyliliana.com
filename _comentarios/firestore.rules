@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function author() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'AUTORA_VERIFICADA';
+    }
+    function reader() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+    function validId(id) {
+      return id is string && id.matches('[a-zA-Z0-9]{20}');
+    }
+    function validText(t, size) {
+      return t is string && t.size() <= size && t.matches('(?s).*\\S.*');
+    }
+    function validMessage(m) {
+      return m.keys().hasOnly(['slug','name','body','parent','created'])
+        && m.slug is string && m.slug.matches('[a-z0-9-]{1,160}')
+        && validText(m.name,48) && !m.name.matches('(?s).*[\\r\\n].*')
+        && validText(m.body,1500) && m.created == request.time
+        && (m.parent == '' || (validId(m.parent)
+          && exists(/databases/$(database)/documents/articles/$(m.slug)/comments/$(m.parent))));
+    }
+    // El lote enlaza un único envío con el turno de ese visitante.
+    function hasSlot(id) {
+      let slot = getAfter(/databases/$(database)/documents/limits/$(request.auth.uid)).data;
+      return slot.id == id && slot.time == request.time;
+    }
+    match /limits/{uid} {
+      allow create, update: if reader() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['time','id'])
+        && request.resource.data.time == request.time && validId(request.resource.data.id)
+        && (resource == null || request.time >= resource.data.time + duration.value(45, 's'));
+    }
+    match /pending/{id} {
+      allow create: if reader() && validId(id) && validMessage(request.resource.data)
+        && id != request.resource.data.parent
+        && !exists(/databases/$(database)/documents/articles/$(request.resource.data.slug)/comments/$(id))
+        && !request.resource.data.body.matches('(?is).*(https?://|www[.]).*')
+        && !request.resource.data.name.matches('(?is).*(https?://|www[.]|autora).*')
+        && hasSlot(id);
+      allow read, delete: if author();
+    }
+    match /articles/{slug}/comments/{id} {
+      allow read: if true;
+      allow create, update, delete: if author();
+    }
+  }
+}
