@@ -3,18 +3,22 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, signInAnonymously, signInWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import { getFirestore, collection, doc, getDocs, query, orderBy, limit, writeBatch, serverTimestamp, deleteDoc, setDoc, runTransaction } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js';
 
-if (!['localhost', '127.0.0.1'].includes(location.hostname)) throw new Error('Firebase pendiente de activar');
 const app = initializeApp({
-  projectId: 'demo-blog',
-  authDomain: 'demo-blog.firebaseapp.com',
-  apiKey: 'demo-test'
+  projectId: 'blog-leli-comentarios',
+  authDomain: 'blog-leli-comentarios.firebaseapp.com',
+  apiKey: 'AIzaSyCBvhzJDNg2vpWL86TZbokWZsJ0qN2YzZ4',
+  appId: '1:698563594147:web:a0ec248fa583525756fc16'
 }, 'foro');
 const db = getFirestore(app);
 const auth = getAuth(app);
 const messages = slug => collection(db, 'articles', slug, 'comments');
 const waiting = collection(db, 'pending');
 export const logout = () => signOut(auth);
-export const login = () => signInWithPopup(auth, new GoogleAuthProvider());
+export function login() {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  return signInWithPopup(auth, provider);
+}
 
 export async function isAuthor() {
   await auth.authStateReady();

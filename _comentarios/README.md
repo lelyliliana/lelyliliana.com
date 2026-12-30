@@ -4,11 +4,11 @@ Las páginas de `blog/articulos/<nombre>.html` que tienen un elemento `main arti
 
 ## Moderar
 
-Una vez activado el proyecto y retirado el bloqueo de desarrollo de `foro-datos.js`, la autora entra en `/blog/moderar.html` con Google. Puede aprobar o eliminar cada mensaje pendiente y abrir el enlace «Ver y responder». En el artículo puede contestar con la insignia Autora o retirar un comentario. Las respuestas se conservan aunque se retire el comentario original. Cerrar la sesión desde la bandeja al usar un equipo compartido.
+La autora entra en `/blog/moderar.html` con Google. Puede aprobar o eliminar cada mensaje pendiente y abrir el enlace «Ver y responder». En el artículo puede contestar con la insignia Autora o retirar un comentario. Las respuestas se conservan aunque se retire el comentario original. Cerrar la sesión desde la bandeja al usar un equipo compartido.
 
 ## Configuración
 
-Usar un proyecto independiente de Firebase, sin Analytics. El cliente usa la configuración pública de la aplicación web en `assets/js/foro-datos.js`. Se necesita Firestore en modo nativo, base predeterminada, y Firebase Authentication con el proveedor anónimo y Google. Autorizar el dominio del blog. Sustituir AUTORA_VERIFICADA en la consola de reglas por el correo de Google verificado de la autora antes de publicarlas. Sin esa sustitución, la moderación queda bloqueada. Nunca incluir claves de servicio en GitHub.
+Proyecto independiente de Firebase `blog-leli-comentarios` en Spark, sin Analytics adicional. El dominio autorizado es `lelyliliana.com`. El cliente usa la configuración pública de la aplicación web en `assets/js/foro-datos.js`. Se necesita Firestore en modo nativo, base predeterminada, y Firebase Authentication con el proveedor anónimo y Google. Autorizar el dominio del blog. Sustituir AUTORA_VERIFICADA en la consola de reglas por el correo de Google verificado de la autora antes de publicarlas. Sin esa sustitución, la moderación queda bloqueada. Nunca incluir claves de servicio en GitHub.
 
 Cada envío anónimo crea una entrada privada en pending y actualiza limits para limitar el ritmo por usuario anónimo. La revisión manual y el filtro de enlaces complementan este límite, que no impide el abuso desde identidades distintas. La aprobación mueve el contenido de forma atómica a articles/{slug}/comments. No se publica el identificador anónimo. El navegador consulta solo los comentarios publicados de la entrada visitada y los carga al acercarse al formulario. Si el tráfico crece, revisar las cuotas y paginar los hilos extensos.
 

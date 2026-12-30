@@ -53,7 +53,7 @@ function articleForum(slug, article) {
         <label>Tu comentario<textarea required rows="4" maxlength="1500" aria-describedby="foro-nota"></textarea></label>
         <div class="foro-fila foro-aparte foro-ayuda"><span id="foro-regla">Sin enlaces ni datos de contacto.</span><span id="foro-cuenta">0 / 1500</span></div>
         <div class="foro-fila foro-pie">
-          <small class="foro-ayuda" id="foro-nota">Tu alias y comentario se guardarán en Firebase y serán públicos cuando la autora los apruebe.</small>
+          <small class="foro-ayuda" id="foro-nota">Al enviar, aceptas que tu alias y comentario se guarden en Firebase y se publiquen tras la aprobación de la autora.</small>
           <button class="button button-primary" type="submit" disabled>Enviar comentario</button>
         </div>
         <div class="foro-aviso" role="status" tabindex="-1"></div>
@@ -127,7 +127,7 @@ function articleForum(slug, article) {
       alias.required = !author;
       $('#comentarios a').hidden = !author;
       if (!author) {
-        $('#foro-nota').textContent = 'Tu alias y comentario se guardarán en Firebase y serán públicos cuando la autora los apruebe.';
+        $('#foro-nota').textContent = 'Al enviar, aceptas que tu alias y comentario se guarden en Firebase y se publiquen tras la aprobación de la autora.';
         $('#foro-regla').textContent = 'Sin enlaces ni datos de contacto.';
       } else {
         $('#foro-nota').textContent = 'Publicarás directamente con la insignia de Autora.';
@@ -191,17 +191,20 @@ function articleForum(slug, article) {
 async function moderation() {
   const enter = $('#entrar'), exit = $('#salir'), reload = $('#actualizar');
   const list = $('#pendientes'), status = $('#comentarios [role=status]');
-  let api;
+  let api, sessionId = 0;
   function session(active) {
+    sessionId++;
     enter.hidden = active;
     exit.hidden = reload.hidden = !active;
     $('#sesion').textContent = active ? 'Sesión de autora. Para responder o eliminar un mensaje publicado, abre su artículo.' : 'Acceso reservado a la autora del blog.';
     list.replaceChildren();
   }
   async function load() {
+    const currentSession = sessionId;
     reload.disabled = true;
     try {
       const items = await api.list();
+      if (currentSession !== sessionId) return;
       list.replaceChildren();
       status.textContent = items.length ? 'Pendientes de aprobación (' + items.length + ')' : 'No hay mensajes pendientes.';
       for (const item of items) {
@@ -215,6 +218,7 @@ async function moderation() {
           for (const b of actions.children) b.disabled = true;
           try {
             if (accept) await api.approve(item); else await api.remove(item,false);
+            if (currentSession !== sessionId) return;
             row.replaceChildren(accept ? 'Comentario aprobado. ' : 'Comentario eliminado. ');
             link.textContent = accept ? 'Ver y responder' : 'Ver artículo';
             if (accept) link.hash = 'comentario-' + item.id;
